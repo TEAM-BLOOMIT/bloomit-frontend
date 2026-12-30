@@ -1,7 +1,7 @@
 ---
 name: 🐛 Bug Report
 about: 버그 리포트 템플릿
-title: "[FIX] "
+title: "[Fix] "
 labels: bug
 ---
 

@@ -1,7 +1,7 @@
 ---
 name: ✨ Feature Request
 about: 기능 구현 템플릿
-title: "[FEAT] "
+title: "[Feat] "
 labels: enhancement
 ---
 
