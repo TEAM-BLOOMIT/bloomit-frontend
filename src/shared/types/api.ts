@@ -15,5 +15,5 @@ export interface ApiErrorResponse {
   code: string;
   message: string;
   data: unknown;
-  errors?: ApiFieldError[];
+  errors?: ApiFieldError[] | null;
 }

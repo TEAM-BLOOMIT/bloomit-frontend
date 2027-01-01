@@ -56,6 +56,18 @@ const isApiErrorResponse = (body: unknown): body is ApiErrorResponse =>
   'message' in body &&
   typeof body.message === 'string';
 
+const isApiFieldError = (value: unknown): value is ApiFieldError =>
+  typeof value === 'object' &&
+  value !== null &&
+  'field' in value &&
+  typeof value.field === 'string' &&
+  'reason' in value &&
+  typeof value.reason === 'string';
+
+// errors가 없거나 형식이 달라도 code와 message는 쓸 수 있게 올바른 항목만 남긴다.
+const getFieldErrors = (errors: unknown) =>
+  Array.isArray(errors) ? errors.filter(isApiFieldError) : [];
+
 const getRetryAfterSeconds = (error: AxiosError) => {
   const seconds = Number(error.response?.headers['retry-after'] ?? NaN);
   return Number.isFinite(seconds) ? seconds : undefined;
@@ -99,7 +111,7 @@ export const convertToApiError = (error: unknown) => {
     message: body.message,
     status,
     data: body.data,
-    fieldErrors: body.errors,
+    fieldErrors: getFieldErrors(body.errors),
     retryAfterSeconds,
     cause: error,
   });
