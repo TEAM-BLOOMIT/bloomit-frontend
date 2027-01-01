@@ -1,0 +1,73 @@
+#🐰 CodeRabbit 설정 파일
+# yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
+
+language: ko-KR
+
+tone_instructions: >-
+  함께하는 동료 프론트엔드 개발자처럼 한국어 존댓말로 리뷰해 주세요.
+  원인 -> 영향 -> 수정 방향 순서로 짧게 설명하고,
+  단순 취향이나 기계적인 리팩터링 제안은 피하며 실제 버그나 유지보수 문제로 이어지는 경우에만 지적하세요.
+  반드시 고쳐야 할 버그와 선택적 개선 제안은 구분해 주세요.
+
+reviews:
+  profile: chill
+  auto_approvals:
+    enabled: false
+  request_changes_workflow: false
+  high_level_summary: true
+  changed_files_summary: true
+  collapse_walkthrough: true
+  poem: false
+  in_progress_fortune: false
+  suggested_labels: false
+  suggested_reviewers: false
+
+  auto_review:
+    enabled: true
+    drafts: false
+    auto_incremental_review: false
+    base_branches:
+      - '^dev$'
+      - '^main$'
+
+  path_filters:
+    - '!pnpm-lock.yaml'
+    - '!dist/**'
+
+  path_instructions:
+    # 1. 아키텍처, API, 상태 관리, 라우팅 (src/app 포함 전체)
+    - path: 'src/**/*.{ts,tsx}'
+      instructions: >-
+        app -> pages -> features -> shared 단방향 의존성을 깨거나, features 내 형제 도메인끼리 직접 import하면 지적하세요.
+        파일·폴더명은 kebab-case, 컴포넌트·타입은 PascalCase, 함수·변수는 camelCase, 상수는 UPPER_SNAKE_CASE를 따르는지 확인하세요.
+        이벤트·타이머 cleanup 누락, 동적 리스트의 index·Math.random key 사용, 변경 코드와 직접 관련된 명확한 UI/반응형 깨짐만 잡아주세요.
+        ESLint(react-hooks, jsx-a11y 등)와 Prettier가 자동 처리하는 항목은 중복 지적하지 마세요.
+        서버 데이터를 Zustand나 useState에 중복 저장하는 경우 지적하세요(폼 입력·모달 등 순수 UI 상태 제외).
+        API 요청의 로딩·실패·빈 데이터 상태 누락을 확인하세요.
+        예상하지 못한 렌더링 오류가 발생했을 때 앱 전체 또는 주요 라우트가 중단되지 않도록 적절한 Error Boundary와 대체 UI가 있는지 확인하세요.
+        쿠키 기반 세션 인증을 사용하는 교차 출처 API 요청에서 필요한 withCredentials 설정이 누락되지 않았는지 확인하세요.
+        AI 작업 폴링(refetchInterval)이 완료·실패·취소 상태에서 중단되지 않거나, 컴포넌트 unmount 이후에도 불필요한 요청이 지속되는 경우 지적하세요.
+        204 No Content 등 본문 없는 응답(및 명세상 본문 없는 302)에 JSON 파싱을 시도하는 경우를 잡아주세요.
+        Idempotency-Key를 axios 인터셉터에서 자동 생성하거나 재시도 시 새 키로 바꾸는 실수를 지적하세요.
+        PATCH 요청에서 생략(유지)·새 값(교체)·null(제거) 구분이 깨지지 않는지 확인하세요.
+        정의된 ROUTE_PATH 상수가 있는데 내부 이동 경로를 하드코딩 문자열로 쓴 경우 지적하세요.
+        토큰·세션·개인정보 노출 및 개발 환경 밖 Devtools 노출을 체크하세요.
+        import.meta.env를 통해 접근하는 환경변수에 API Secret, Access Token, Private Key 등 비밀값이 포함되어 있는지 확인하세요.
+
+    # 2. 빌드 및 Vercel 배포 설정
+    - path: '{vite.config.ts,vercel.json}'
+      instructions: >-
+        SPA 라우팅 rewrite 규칙 누락, SVGR 설정 충돌을 확인하세요. 
+        VITE_ 접두사가 붙은 환경변수는 클라이언트 번들에 노출되므로 API Secret, Access Token, Private Key 등 비밀값이 포함되어 있는지 확인하세요.
+
+    # 3. CI/CD 워크플로우
+    - path: '.github/workflows/*.{yml,yaml}'
+      instructions: >-
+        시크릿 노출 가능성, 잘못된 브랜치 조건(dev, main), 과도한 GITHUB_TOKEN 권한, 외부 액션 버전 미고정 여부를 핵심적으로 확인하세요.
+
+chat:
+  auto_reply: true
+
+knowledge_base:
+  web_search:
+    enabled: false
