@@ -71,3 +71,4 @@ chat:
 knowledge_base:
   web_search:
     enabled: false
+    
