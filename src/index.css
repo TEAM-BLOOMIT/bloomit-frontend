@@ -1,3 +1,81 @@
+@import 'tailwindcss';
+
+@theme {
+  /* 폰트 패밀리 */
+  --font-sans: 'LINE Seed Sans KR', sans-serif;
+
+  /* 색상 */
+  --color-star-s: #8996eb;
+  --color-star-t: #f7bb60;
+  --color-star-a: #84cc8a;
+  --color-star-r: #f48dac;
+  --color-logo-bg: #d7efdb;
+  --color-cream-white: #fbfaf7;
+}
+
+/* 기본 폰트 및 배경색 적용 */
 body {
-  margin: 0;
+  font-family: var(--font-sans);
+  background-color: var(--color-cream-white);
+}
+
+/* 타이포그래피 유틸리티 */
+@utility typo-heading-1 {
+  font-size: 20px;
+  line-height: 28px;
+  font-weight: 700;
+}
+@utility typo-heading-2 {
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 700;
+}
+@utility typo-heading-3 {
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 700;
+}
+
+@utility typo-body-1 {
+  font-size: 15px;
+  line-height: 22px;
+  font-weight: 400;
+}
+@utility typo-body-2 {
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 400;
+}
+@utility typo-body-3 {
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 400;
+}
+
+@utility typo-label-1 {
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 700;
+}
+@utility typo-label-2 {
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 400;
+}
+
+@utility typo-caption-1 {
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 100;
+}
+
+@utility typo-button-1 {
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 700;
+}
+@utility typo-button-2 {
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 400;
 }
